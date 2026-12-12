@@ -487,3 +487,12 @@ byId("reset-site").addEventListener("click", () => {
 });
 
 render();
+fetch('./samatwam-site-content.json')
+  .then((res) => (res.ok ? res.json() : null))
+  .then((data) => {
+    if (!data) return;
+    Object.keys(data).forEach((key) => {
+      localStorage.setItem(key, typeof data[key] === 'string' ? data[key] : JSON.stringify(data[key]));
+    });
+  })
+  .catch(() => {});
