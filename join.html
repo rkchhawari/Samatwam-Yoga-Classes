@@ -7,6 +7,15 @@
   <meta name="description" content="Join Samatwam Yoga Classes. Register for online and offline yoga classes.">
 
   <title>Join Yoga Classes | Samatwam</title>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-64WLTNQX2Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-64WLTNQX2Z');
+</script>
 
   <style>
     * { box-sizing: border-box; }
@@ -100,12 +109,10 @@
     Begin your journey towards a healthier and happier life.
   </p>
 
-  <form
-    name="samatwam-registration"
+  <form <form id="joinForm" name="samatwam-registration">
+  
     method="POST"
-    action="/thank-you"
-    data-netlify="true"
-    netlify-honeypot="bot-field"
+    
   >
 
     <p class="bot-field">
@@ -173,9 +180,22 @@
 
   </form>
 
-  <a class="back" href="/">← Back to Home</a>
+  <a class="back" href="./">← Back to Home</a>
 
 </div>
-
+<script>
+  document.getElementById('joinForm')?.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+    const lines = ['Namaste! I want to register for Samatwam Yoga Classes:'];
+    for (const [key, value] of formData.entries()) {
+      if (String(value).trim()) {
+        lines.push(`${key}: ${String(value).trim()}`);
+      }
+    }
+    const url = `https://wa.me/918398083110?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  });
+</script>
 </body>
 </html>
