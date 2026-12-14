@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join Samatwam Yoga Classes. Register for online and offline yoga classes.">
+
+  <title>Join Yoga Classes | Samatwam</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5ef;
+      color: #253b32;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 35px auto;
+      padding: 30px 22px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.08);
+    }
+
+    .brand {
+      text-align: center;
+      color: #47765b;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d8ddd5;
+      border-radius: 8px;
+      font-size: 16px;
+      background: white;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 25px;
+      border: 0;
+      border-radius: 9px;
+      background: #47765b;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: #345b44; }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #47765b;
+    }
+
+    .bot-field {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="brand">SAMATWAM YOGA CLASSES</div>
+
+  <h1>Join Our Yoga Classes</h1>
+
+  <p class="subtitle">
+    Begin your journey towards a healthier and happier life.
+  </p>
+
+  <form
+    name="samatwam-registration"
+    method="POST"
+    action="/thank-you"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+  >
+
+    <p class="bot-field">
+      <label>
+        Do not fill this:
+        <input name="bot-field">
+      </label>
+    </p>
+
+    <label>Full Name *</label>
+    <input
+      type="text"
+      name="student-name"
+      placeholder="Enter your full name"
+      required
+    >
+
+    <label>Mobile Number *</label>
+    <input
+      type="tel"
+      name="mobile"
+      placeholder="Enter 10 digit mobile number"
+      pattern="[0-9]{10}"
+      maxlength="10"
+      required
+    >
+
+    <label>Email (Optional)</label>
+    <input
+      type="email"
+      name="email"
+      placeholder="Enter your email"
+    >
+
+    <label>Select Yoga Class *</label>
+    <select name="yoga-class" required>
+      <option value="">Choose your class</option>
+      <option>Regular Yoga Classes</option>
+      <option>Yoga Therapy</option>
+      <option>Flexibility and Mobility</option>
+      <option>Weight Management</option>
+      <option>One-to-One Personal Training</option>
+      <option>Meditation and Mind Power</option>
+    </select>
+
+    <label>Preferred Batch *</label>
+    <select name="batch" required>
+      <option value="">Choose your batch</option>
+      <option>Morning Batch</option>
+      <option>Evening Batch</option>
+      <option>Online Classes</option>
+      <option>Personal Training</option>
+    </select>
+
+    <label>Your Goal</label>
+    <textarea
+      name="goal"
+      rows="3"
+      placeholder="Tell us your fitness or yoga goals"
+    ></textarea>
+
+    <button type="submit">
+      Submit Registration
+    </button>
+
+  </form>
+
+  <a class="back" href="/">← Back to Home</a>
+
+</div>
+
+</body>
+</html>
