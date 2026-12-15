@@ -317,5 +317,38 @@ show(0);
     });
   })();
 </script>
+  <script>
+(async function () {
+  try {
+    const res = await fetch('./samatwam-site-content.json', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || typeof data !== 'object') return;
+
+    // Example text update only if key exists and is non-empty
+    if (typeof data.hero_title === 'string' && data.hero_title.trim()) {
+      const heroHeading = document.querySelector('h1');
+      if (heroHeading) heroHeading.textContent = data.hero_title.trim();
+    }
+
+    if (typeof data.popup_message === 'string' && data.popup_message.trim()) {
+      const popupText = document.querySelector('#regPopup p, .popup-message');
+      if (popupText) popupText.textContent = data.popup_message.trim();
+    }
+
+    // Example image update only if key exists and points to a valid path/URL
+    if (typeof data.hero_image === 'string' && data.hero_image.trim()) {
+      const heroImg = document.querySelector('img[data-cms="hero"], .hero img, main img');
+      if (heroImg) {
+        const cleanPath = data.hero_image.trim().replace(/^\/+/, '');
+        heroImg.src = cleanPath;
+      }
+    }
+  } catch (err) {
+    // Keep existing default HTML content if fetch or JSON parsing fails
+    console.warn('CMS JSON fallback active:', err);
+  }
+})();
+</script>
 </body>
 </html>
