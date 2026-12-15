@@ -1,0 +1,50 @@
+{
+  "brand": "Samatwam Yoga Classes",
+  "tagline": "Balance Your Body, Mind & Soul.",
+  "heroTitle": "Transform your life through yoga.",
+  "heroHindi": "योग से स्वस्थ शरीर, शांत मन और संतुलित जीवन की ओर।",
+  "intro": "Traditional wisdom, mindful movement and personal guidance for a healthier, more balanced life.",
+  "instructor": "RK Chhawari",
+  "instructorRole": "Founder & Yoga Instructor",
+  "instructorBio": "Welcome to Samatwam Yoga Classes. Our sessions bring together yoga postures, breathing practices, mobility, meditation and relaxation. Every learner is encouraged to practise at a comfortable pace.",
+  "phone": "+91 83980 83110",
+  "whatsapp": "918398083110",
+  "email": "Samatwamyogaclasses@gmail.com",
+  "logo": "assets/logo.jpg",
+  "instructorPhoto": "assets/instructor.jpg",
+  "gallery": [
+    "assets/group-yoga.jpg",
+    "assets/outdoor-class.jpg",
+    "assets/school-yoga.jpg",
+    "assets/corporate-yoga.jpg",
+    "assets/assisted-yoga.jpg",
+    "assets/factory-yoga.jpg"
+  ],
+  "programs": [
+    [
+      "General Yoga",
+      "Accessible yoga postures, mobility, breathing and relaxation for different experience levels."
+    ],
+    [
+      "Pranayama & Breathing",
+      "Gentle breath awareness and traditional breathing practices taught with care."
+    ],
+    [
+      "Meditation & Mindfulness",
+      "Guided attention, stillness and relaxation practices."
+    ],
+    [
+      "Kids & School Yoga",
+      "Age-appropriate movement, balance, breathing and calm."
+    ],
+    [
+      "Corporate Yoga",
+      "Workplace-friendly movement, posture awareness and relaxation sessions."
+    ],
+    [
+      "Personal Guidance",
+      "Individual attention and adaptations based on the learner’s needs."
+    ]
+  ],
+  "registerUrl": "https://forms.gle/sgL8D2g2eHJsXboN8"
+}
