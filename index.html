@@ -345,19 +345,24 @@ show(0);
       }
     }
 
-    // Render gallery images saved through Pages CMS.
+    // Render the Pages CMS gallery in the existing gallery section.
     if (Array.isArray(data.gallery)) {
       const gallery = document.querySelector('.gal');
       if (gallery) {
+        const images = data.gallery
+          .filter((path) => typeof path === 'string' && path.trim())
+          .map((path) => path.trim());
         gallery.replaceChildren();
-        data.gallery.forEach((path, index) => {
-          if (typeof path !== 'string' || !path.trim()) return;
+        images.forEach((path, index) => {
           const image = document.createElement('img');
-          image.src = path.trim().startsWith('/') ? '.' + path.trim() : path.trim();
+          const cleanPath = path.replace(/^\\/+/, '');
+          image.src = new URL(cleanPath, document.baseURI).href;
           image.alt = `Samatwam Yoga class photo ${index + 1}`;
           image.loading = 'lazy';
+          image.onerror = () => image.remove();
           gallery.appendChild(image);
         });
+        gallery.dataset.cmsGalleryLoaded = 'true';
       }
     }
   } catch (err) {
