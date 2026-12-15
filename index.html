@@ -355,7 +355,7 @@ show(0);
         gallery.replaceChildren();
         images.forEach((path, index) => {
           const image = document.createElement('img');
-          const cleanPath = path.replace(/^\\/+/, '');
+          const cleanPath = path.replace(/^\/+/, '');
           image.src = new URL(cleanPath, document.baseURI).href;
           image.alt = `Samatwam Yoga class photo ${index + 1}`;
           image.loading = 'lazy';
