@@ -353,7 +353,7 @@ show(0);
         data.gallery.forEach((path, index) => {
           if (typeof path !== 'string' || !path.trim()) return;
           const image = document.createElement('img');
-          image.src = path.trim().replace(/^\\//, '');
+          image.src = path.trim().startsWith('/') ? '.' + path.trim() : path.trim();
           image.alt = `Samatwam Yoga class photo ${index + 1}`;
           image.loading = 'lazy';
           gallery.appendChild(image);
