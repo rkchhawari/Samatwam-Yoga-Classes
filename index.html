@@ -344,6 +344,22 @@ show(0);
         heroImg.src = cleanPath;
       }
     }
+
+    // Render gallery images saved through Pages CMS.
+    if (Array.isArray(data.gallery)) {
+      const gallery = document.querySelector('.gal');
+      if (gallery) {
+        gallery.replaceChildren();
+        data.gallery.forEach((path, index) => {
+          if (typeof path !== 'string' || !path.trim()) return;
+          const image = document.createElement('img');
+          image.src = path.trim().replace(/^\\//, '');
+          image.alt = `Samatwam Yoga class photo ${index + 1}`;
+          image.loading = 'lazy';
+          gallery.appendChild(image);
+        });
+      }
+    }
   } catch (err) {
     // Keep existing default HTML content if fetch or JSON parsing fails
     console.warn('CMS JSON fallback active:', err);
