@@ -25,8 +25,13 @@
   "mapUrl": "",
   "instagram": "",
   "logo": "/images/uploads/whatsapp-image-2026-07-08-at-1-11-28-pm.jpeg",
-  "instructorPhoto": "",
-  "gallery": [],
+  "instructorPhoto": "/images/uploads/whatsapp-image-2026-08-19-at-4-29-41-pm-1.jpeg",
+  "gallery": [
+    "/images/uploads/whatsapp-image-2026-08-07-at-5-53-25-pm.jpeg",
+    "/images/uploads/whatsapp-image-2026-08-07-at-5-28-19-pm.jpeg",
+    "/images/uploads/whatsapp-image-2026-08-07-at-5-51-39-pm.jpeg",
+    "/images/uploads/90c5b502-e330-4389-8d38-939b300ebd41.jpeg"
+  ],
   "programs": [
     {
       "name": "Breathing & Pranayama",
