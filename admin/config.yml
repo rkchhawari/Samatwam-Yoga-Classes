@@ -1,0 +1,19 @@
+backend:
+  name: github
+  repo: rkchhawari/Samatwam-Yoga-Classes
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "site_content"
+    label: "Site Content"
+    files:
+      - name: "home"
+        label: "Homepage Content"
+        file: "samatwam-site-content.json"
+        fields:
+          - { label: "Hero Title", name: "hero_title", widget: "string" }
+          - { label: "Popup Message", name: "popup_message", widget: "text" }
+          - { label: "Hero Photo", name: "hero_image", widget: "image", required: false }
