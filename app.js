@@ -66,6 +66,12 @@ let data = loadData();
 let activeTestimonial = 0;
 const byId = id => document.getElementById(id);
 
+// Resolve CMS image paths relative to this GitHub Pages project site.
+function resolveSiteImage(src) {
+  const path = String(src || "");
+  return path.startsWith("/images/") ? `./${path.slice(1)}` : path;
+}
+
 function loadData() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -147,7 +153,7 @@ function renderText() {
     mapHolder.append(map);
   }
   if (data.logo) {
-    byId("brand-mark").replaceChildren(Object.assign(document.createElement("img"), {src:data.logo, alt:"Samatwam Yoga Classes logo"}));
+    byId("brand-mark").replaceChildren(Object.assign(document.createElement("img"), {src:resolveSiteImage(data.logo), alt:"Samatwam Yoga Classes logo"}));
     byId("brand-mark").classList.add("brand-image");
   } else {
     byId("brand-mark").classList.remove("brand-image");
@@ -155,10 +161,10 @@ function renderText() {
   }
   if (data.instructorPhoto) {
     const hero = byId("hero-image-placeholder");
-    hero.replaceChildren(Object.assign(document.createElement("img"), {src:data.instructorPhoto, alt:"RK Chhawari, founder and yoga instructor"}));
+    hero.replaceChildren(Object.assign(document.createElement("img"), {src:resolveSiteImage(data.instructorPhoto), alt:"RK Chhawari, founder and yoga instructor"}));
     hero.classList.add("has-photo");
     const founder = byId("founder-image");
-    founder.replaceChildren(Object.assign(document.createElement("img"), {src:data.instructorPhoto, alt:"RK Chhawari, founder and yoga instructor"}));
+    founder.replaceChildren(Object.assign(document.createElement("img"), {src:resolveSiteImage(data.instructorPhoto), alt:"RK Chhawari, founder and yoga instructor"}));
   } else {
     byId("hero-image-placeholder").classList.remove("has-photo");
     const founder = byId("founder-image");
@@ -288,7 +294,7 @@ function renderGallery() {
   }
   data.gallery.forEach((src, index) => {
     const item = document.createElement("div"); item.className = "gallery-item";
-    const image = document.createElement("img"); image.src = src; image.alt = `Samatwam Yoga class or learning moment ${index + 1}`; image.loading = "lazy";
+    const image = document.createElement("img"); image.src = resolveSiteImage(src); image.alt = `Samatwam Yoga class or learning moment ${index + 1}`; image.loading = "lazy";
     item.append(image); grid.append(item);
   });
 }
