@@ -1,201 +1,238 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Join Samatwam Yoga Classes. Register for online and offline yoga classes.">
-
-  <title>Join Yoga Classes | Samatwam</title>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-64WLTNQX2Z"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-64WLTNQX2Z');
-</script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Join a free online yoga class with Samatwam Yoga Classes.">
+  <meta name="theme-color" content="#F3F6F1">
+  <title>Join Free Class | Samatwam Yoga Classes</title>
   <style>
+    :root {
+      --bg: #F3F6F1;
+      --card: #FFFFFF;
+      --ink: #14304A;
+      --muted: #60716A;
+      --leaf: #4E7F3F;
+      --line: #D5DED3;
+      --gold: #C79A2E;
+    }
     * { box-sizing: border-box; }
-
     body {
+      min-height: 100vh;
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f5ef;
-      color: #253b32;
+      padding: 24px 16px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 90% 8%, rgba(199,154,46,.18), transparent 28rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Hind", "Segoe UI", Arial, sans-serif;
     }
-
-    .container {
-      max-width: 620px;
-      margin: 35px auto;
-      padding: 30px 22px;
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 5px 25px rgba(0,0,0,.08);
+    .card {
+      width: min(100%, 480px);
+      padding: clamp(26px, 6vw, 42px);
+      border: 1px solid rgba(213,222,211,.9);
+      border-radius: 24px;
+      background: var(--card);
+      box-shadow: 0 18px 55px rgba(20,48,74,.09);
     }
-
     .brand {
+      margin: 0 0 8px;
+      color: var(--leaf);
       text-align: center;
-      color: #47765b;
-      font-size: 14px;
-      letter-spacing: 2px;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .18em;
     }
-
     h1 {
+      margin: 0;
       text-align: center;
-      margin-bottom: 8px;
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 8vw, 2.65rem);
+      font-weight: 500;
+      line-height: 1.12;
     }
-
     .subtitle {
+      margin: 12px auto 28px;
+      max-width: 32ch;
+      color: var(--muted);
       text-align: center;
-      color: #777;
-      margin-bottom: 28px;
+      line-height: 1.55;
     }
-
+    .field { margin-top: 19px; }
     label {
       display: block;
-      margin: 16px 0 7px;
-      font-weight: bold;
+      margin-bottom: 8px;
+      font-weight: 700;
     }
-
-    input, select, textarea {
+    input {
+      display: block;
       width: 100%;
-      padding: 13px;
-      border: 1px solid #d8ddd5;
-      border-radius: 8px;
-      font-size: 16px;
-      background: white;
+      min-height: 54px;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
     }
-
-    button {
+    input:focus {
+      border-color: var(--leaf);
+      box-shadow: 0 0 0 3px rgba(78,127,63,.13);
+    }
+    .phone-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .country {
+      display: grid;
+      min-width: 62px;
+      min-height: 54px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #F8FAF7;
+      font-weight: 700;
+    }
+    .phone-wrap input { min-width: 0; }
+    .submit {
       width: 100%;
-      padding: 15px;
-      margin-top: 25px;
+      min-height: 56px;
+      margin-top: 26px;
       border: 0;
-      border-radius: 9px;
-      background: #47765b;
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
+      border-radius: 999px;
+      background: var(--leaf);
+      color: #fff;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
       cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
     }
-
-    button:hover { background: #345b44; }
-
+    .submit:hover { background: #3E6932; transform: translateY(-1px); }
+    .submit:focus-visible, .back:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .note {
+      margin: 14px 0 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: .84rem;
+      line-height: 1.5;
+    }
+    .status {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: var(--leaf);
+      text-align: center;
+      font-size: .9rem;
+    }
     .back {
       display: block;
-      text-align: center;
-      margin-top: 20px;
-      color: #47765b;
+      width: fit-content;
+      margin: 24px auto 0;
+      color: var(--leaf);
+      text-decoration: none;
+      font-weight: 600;
     }
-
-    .bot-field {
-      display: none;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
-
 <body>
+  <main class="card">
+    <p class="brand">SAMATWAM YOGA CLASSES</p>
+    <h1>Join Free Class</h1>
+    <p class="subtitle">Begin your journey towards a healthier, calmer and more balanced life.</p>
 
-<div class="container">
+    <form id="joinForm" novalidate>
+      <div class="field">
+        <label for="studentName">Your Name</label>
+        <input
+          id="studentName"
+          name="name"
+          type="text"
+          placeholder="Enter your name"
+          autocomplete="name"
+          maxlength="80"
+          required
+        >
+      </div>
 
-  <div class="brand">SAMATWAM YOGA CLASSES</div>
+      <div class="field">
+        <label for="whatsappNumber">WhatsApp Number</label>
+        <div class="phone-wrap">
+          <span class="country" aria-label="India country code">+91</span>
+          <input
+            id="whatsappNumber"
+            name="whatsapp"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            placeholder="10-digit WhatsApp number"
+            pattern="[6-9][0-9]{9}"
+            maxlength="10"
+            minlength="10"
+            required
+          >
+        </div>
+      </div>
 
-  <h1>Join Our Yoga Classes</h1>
+      <button class="submit" type="submit">Join Free Class</button>
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+      <p class="note">After clicking, WhatsApp will open with your details. Press Send in WhatsApp to complete your enquiry.</p>
+    </form>
 
-  <p class="subtitle">
-    Begin your journey towards a healthier and happier life.
-  </p>
+    <a class="back" href="./">← Back to Samatwam</a>
+  </main>
 
-  <form <form id="joinForm" name="samatwam-registration">
-  
-    method="POST"
-    
-  >
+  <script>
+    (function () {
+      const form = document.getElementById("joinForm");
+      const nameInput = document.getElementById("studentName");
+      const phoneInput = document.getElementById("whatsappNumber");
+      const status = document.getElementById("formStatus");
+      const samatwamWhatsApp = "918398083110";
 
-    <p class="bot-field">
-      <label>
-        Do not fill this:
-        <input name="bot-field">
-      </label>
-    </p>
+      phoneInput.addEventListener("input", function () {
+        this.value = this.value.replace(/\D/g, "").slice(0, 10);
+      });
 
-    <label>Full Name *</label>
-    <input
-      type="text"
-      name="student-name"
-      placeholder="Enter your full name"
-      required
-    >
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = nameInput.value.trim().replace(/\s+/g, " ");
+        const phone = phoneInput.value.trim();
 
-    <label>Mobile Number *</label>
-    <input
-      type="tel"
-      name="mobile"
-      placeholder="Enter 10 digit mobile number"
-      pattern="[0-9]{10}"
-      maxlength="10"
-      required
-    >
+        if (name.length < 2) {
+          status.textContent = "Please enter your name.";
+          nameInput.focus();
+          return;
+        }
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+          status.textContent = "Please enter a valid 10-digit Indian WhatsApp number.";
+          phoneInput.focus();
+          return;
+        }
 
-    <label>Email (Optional)</label>
-    <input
-      type="email"
-      name="email"
-      placeholder="Enter your email"
-    >
+        const message = [
+          "Namaste Samatwam Yoga Classes!",
+          "I want to join a free yoga class.",
+          "",
+          "Name: " + name,
+          "WhatsApp Number: +91 " + phone
+        ].join("\n");
 
-    <label>Select Yoga Class *</label>
-    <select name="yoga-class" required>
-      <option value="">Choose your class</option>
-      <option>Regular Yoga Classes</option>
-      <option>Yoga Therapy</option>
-      <option>Flexibility and Mobility</option>
-      <option>Weight Management</option>
-      <option>One-to-One Personal Training</option>
-      <option>Meditation and Mind Power</option>
-    </select>
-
-    <label>Preferred Batch *</label>
-    <select name="batch" required>
-      <option value="">Choose your batch</option>
-      <option>Morning Batch</option>
-      <option>Evening Batch</option>
-      <option>Online Classes</option>
-      <option>Personal Training</option>
-    </select>
-
-    <label>Your Goal</label>
-    <textarea
-      name="goal"
-      rows="3"
-      placeholder="Tell us your fitness or yoga goals"
-    ></textarea>
-
-    <button type="submit">
-      Submit Registration
-    </button>
-
-  </form>
-
-  <a class="back" href="./">← Back to Home</a>
-
-</div>
-<script>
-  document.getElementById('joinForm')?.addEventListener('submit', function (e) {
-    e.preventDefault();
-    const formData = new FormData(this);
-    const lines = ['Namaste! I want to register for Samatwam Yoga Classes:'];
-    for (const [key, value] of formData.entries()) {
-      if (String(value).trim()) {
-        lines.push(`${key}: ${String(value).trim()}`);
-      }
-    }
-    const url = `https://wa.me/918398083110?text=${encodeURIComponent(lines.join('\n'))}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  });
-</script>
+        status.textContent = "Opening WhatsApp…";
+        const whatsappUrl = "https://wa.me/" + samatwamWhatsApp + "?text=" + encodeURIComponent(message);
+        window.location.href = whatsappUrl;
+      });
+    })();
+  </script>
 </body>
 </html>
