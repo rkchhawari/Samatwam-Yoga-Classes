@@ -47,3 +47,9 @@ stage; do not collect sensitive payment details in this static form.
 - Removed the duplicate **Register Now** button from the contact section; the main Join Free Class buttons remain available.
 - Removed the timed registration pop-up (including its Close / Maybe later controls) so it does not interrupt visitors.
 - Kept plan-specific **Ask for fees**, WhatsApp, phone, email, schedule, and section-navigation links because each has a distinct purpose.
+
+
+### Contact page update
+- Added a dedicated `contact.html` page inspired by the reference Contact Us page.
+- Added `Talk to Us` in the homepage header and `Contact Us` in the navigation.
+- Contact options link to the existing Samatwam WhatsApp number, phone number, email, and free-class registration.
