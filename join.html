@@ -192,45 +192,99 @@
     <a class="back" href="./">← Back to Samatwam</a>
   </main>
 
+  <iframe name="registrationFrame" id="registrationFrame" title="Registration response" hidden></iframe>
+  <form id="registrationPost" action="https://script.google.com/macros/s/AKfycbxiWl9RWDer-4YWOjROwqY_xTQYcdKK5Aw_UhJJb9WqrsOWivygRe7Sba1HvoCV6p6swA/exec" method="post" target="registrationFrame" hidden>
+    <input type="hidden" name="name" id="postName">
+    <input type="hidden" name="whatsapp" id="postWhatsapp">
+    <input type="hidden" name="requestId" id="postRequestId">
+  </form>
+
   <script>
     (function () {
       const form = document.getElementById("joinForm");
       const nameInput = document.getElementById("studentName");
       const phoneInput = document.getElementById("whatsappNumber");
       const status = document.getElementById("formStatus");
+      const submitButton = form.querySelector('button[type="submit"]');
+      const postForm = document.getElementById("registrationPost");
       const samatwamWhatsApp = "918398083110";
+      let pendingRequestId = null;
+      let whatsappWindow = null;
 
       phoneInput.addEventListener("input", function () {
-        this.value = this.value.replace(/\D/g, "").slice(0, 10);
+        this.value = this.value.replace(/\\D/g, "").slice(0, 10);
+      });
+
+      window.addEventListener("message", function (event) {
+        const result = event.data;
+        if (!result || result.type !== "samatwam-registration" ||
+            !pendingRequestId || result.requestId !== pendingRequestId) return;
+
+        pendingRequestId = null;
+        submitButton.disabled = false;
+        submitButton.textContent = "Register Now";
+
+        if (!result.success) {
+          if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
+          whatsappWindow = null;
+          status.textContent = result.message || "Registration could not be saved. Please try again.";
+          return;
+        }
+
+        status.textContent = "Registration saved successfully! Opening WhatsApp…";
+        const message = [
+          "Namaste Samatwam Yoga Classes!",
+          "I have registered for a free yoga class.",
+          "",
+          "Name: " + nameInput.value.trim().replace(/\\s+/g, " "),
+          "WhatsApp Number: +91 " + phoneInput.value.trim()
+        ].join("\\n");
+        const whatsappUrl = "https://wa.me/" + samatwamWhatsApp + "?text=" + encodeURIComponent(message);
+
+        if (whatsappWindow && !whatsappWindow.closed) {
+          whatsappWindow.location.href = whatsappUrl;
+        } else {
+          status.textContent = "Registration saved! Please open WhatsApp using this link:";
+          const link = document.createElement("a");
+          link.href = whatsappUrl;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = " Open WhatsApp";
+          status.appendChild(link);
+        }
+        whatsappWindow = null;
+        form.reset();
       });
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
-        const name = nameInput.value.trim().replace(/\s+/g, " ");
+        const name = nameInput.value.trim().replace(/\\s+/g, " ");
         const phone = phoneInput.value.trim();
 
-        if (name.length < 2) {
-          status.textContent = "Please enter your name.";
+        if (name.length < 2 || name.length > 80) {
+          status.textContent = "Please enter a valid name (2–80 characters).";
           nameInput.focus();
           return;
         }
-        if (!/^[6-9]\d{9}$/.test(phone)) {
+        if (!/^[6-9]\\d{9}$/.test(phone)) {
           status.textContent = "Please enter a valid 10-digit Indian WhatsApp number.";
           phoneInput.focus();
           return;
         }
 
-        const message = [
-          "Namaste Samatwam Yoga Classes!",
-          "I want to join a free yoga class.",
-          "",
-          "Name: " + name,
-          "WhatsApp Number: +91 " + phone
-        ].join("\n");
+        pendingRequestId = (window.crypto && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : String(Date.now()) + "-" + String(Math.random()).slice(2);
+        document.getElementById("postName").value = name;
+        document.getElementById("postWhatsapp").value = phone;
+        document.getElementById("postRequestId").value = pendingRequestId;
 
-        status.textContent = "Opening WhatsApp…";
-        const whatsappUrl = "https://wa.me/" + samatwamWhatsApp + "?text=" + encodeURIComponent(message);
-        window.location.href = whatsappUrl;
+        // Open synchronously from the user's click so the browser permits WhatsApp later.
+        whatsappWindow = window.open("about:blank", "_blank");
+        submitButton.disabled = true;
+        submitButton.textContent = "Saving…";
+        status.textContent = "Saving your registration… Please wait.";
+        postForm.submit();
       });
     })();
   </script>
