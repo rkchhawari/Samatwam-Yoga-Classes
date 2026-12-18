@@ -212,7 +212,7 @@
       let whatsappWindow = null;
 
       phoneInput.addEventListener("input", function () {
-        this.value = this.value.replace(/\\D/g, "").slice(0, 10);
+        this.value = this.value.replace(/\D/g, "").slice(0, 10);
       });
 
       window.addEventListener("message", function (event) {
@@ -236,9 +236,9 @@
           "Namaste Samatwam Yoga Classes!",
           "I have registered for a free yoga class.",
           "",
-          "Name: " + nameInput.value.trim().replace(/\\s+/g, " "),
+          "Name: " + nameInput.value.trim().replace(/\s+/g, " "),
           "WhatsApp Number: +91 " + phoneInput.value.trim()
-        ].join("\\n");
+        ].join("\n");
         const whatsappUrl = "https://wa.me/" + samatwamWhatsApp + "?text=" + encodeURIComponent(message);
 
         if (whatsappWindow && !whatsappWindow.closed) {
@@ -258,7 +258,7 @@
 
       form.addEventListener("submit", function (event) {
         event.preventDefault();
-        const name = nameInput.value.trim().replace(/\\s+/g, " ");
+        const name = nameInput.value.trim().replace(/\s+/g, " ");
         const phone = phoneInput.value.trim();
 
         if (name.length < 2 || name.length > 80) {
@@ -266,7 +266,7 @@
           nameInput.focus();
           return;
         }
-        if (!/^[6-9]\\d{9}$/.test(phone)) {
+        if (!/^[6-9]\d{9}$/.test(phone)) {
           status.textContent = "Please enter a valid 10-digit Indian WhatsApp number.";
           phoneInput.focus();
           return;
