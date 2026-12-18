@@ -53,3 +53,6 @@ stage; do not collect sensitive payment details in this static form.
 - Added a dedicated `contact.html` page inspired by the reference Contact Us page.
 - Added `Talk to Us` in the homepage header and `Contact Us` in the navigation.
 - Contact options link to the existing Samatwam WhatsApp number, phone number, email, and free-class registration.
+
+
+Homepage CTA update: the hero now shows a single “Register Now” button (instead of “Join Free Class” and “See batch timings”), and the header and registration form use the same “Register Now” label. The button opens `join.html`, where visitors enter their name and WhatsApp number.
