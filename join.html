@@ -186,7 +186,7 @@
 
       <button class="submit" type="submit">Register Now</button>
       <p class="status" id="formStatus" role="status" aria-live="polite"></p>
-      <p class="note">After clicking, WhatsApp will open with your details. Press Send in WhatsApp to complete your enquiry.</p>
+      <p class="note">Registration ke baad WhatsApp par student ko welcome message taiyar milega. Message bhejne ke liye Send dabayein.</p>
     </form>
 
     <a class="back" href="./">← Back to Samatwam</a>
@@ -207,7 +207,7 @@
       const status = document.getElementById("formStatus");
       const submitButton = form.querySelector('button[type="submit"]');
       const postForm = document.getElementById("registrationPost");
-      const samatwamWhatsApp = "918398083110";
+      let studentWhatsApp = "";
       let pendingRequestId = null;
       let whatsappWindow = null;
 
@@ -232,14 +232,24 @@
         }
 
         status.textContent = "Registration saved successfully! Opening WhatsApp…";
+        const studentName = nameInput.value.trim().replace(/\s+/g, " ");
         const message = [
-          "Namaste Samatwam Yoga Classes!",
-          "I have registered for a free yoga class.",
+          "🙏 नमस्ते " + studentName + " जी!",
           "",
-          "Name: " + nameInput.value.trim().replace(/\s+/g, " "),
-          "WhatsApp Number: +91 " + phoneInput.value.trim()
+          "Samatwam Yoga Classes में आपका हार्दिक स्वागत है। 🌿",
+          "",
+          "हमें खुशी है कि आपने Free Online Yoga Class के लिए Registration किया है।",
+          "",
+          "🧘 यहाँ आप योगासन, प्राणायाम और ध्यान के माध्यम से स्वस्थ एवं सकारात्मक जीवन की ओर कदम बढ़ाएँगे।",
+          "",
+          "आपकी Free Yoga Class की जानकारी और जुड़ने का लिंक जल्द ही साझा किया जाएगा।",
+          "",
+          "आइए, योग के साथ एक स्वस्थ जीवन की शुरुआत करें।",
+          "",
+          "सादर,",
+          "Samatwam Yoga Classes 🙏"
         ].join("\n");
-        const whatsappUrl = "https://wa.me/" + samatwamWhatsApp + "?text=" + encodeURIComponent(message);
+        const whatsappUrl = "https://wa.me/91" + studentWhatsApp + "?text=" + encodeURIComponent(message);
 
         if (whatsappWindow && !whatsappWindow.closed) {
           whatsappWindow.location.href = whatsappUrl;
@@ -278,6 +288,7 @@
         document.getElementById("postName").value = name;
         document.getElementById("postWhatsapp").value = phone;
         document.getElementById("postRequestId").value = pendingRequestId;
+        studentWhatsApp = phone;
 
         // Open synchronously from the user's click so the browser permits WhatsApp later.
         whatsappWindow = window.open("about:blank", "_blank");
