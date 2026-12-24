@@ -140,6 +140,24 @@
       text-decoration: none;
       font-weight: 600;
     }
+    .group-join {
+      display: none;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: #25D366;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .group-join:hover { background: #1DA851; }
+    .group-join:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
@@ -186,7 +204,8 @@
 
       <button class="submit" type="submit">Register Now</button>
       <p class="status" id="formStatus" role="status" aria-live="polite"></p>
-      <p class="note">Registration ke baad WhatsApp par student ko welcome message taiyar milega. Message bhejne ke liye Send dabayein.</p>
+      <a class="group-join" id="groupJoin" href="https://chat.whatsapp.com/Kg6evwrI4QD3dhzq9BwJDT?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">JOIN OUR WHATSAPP GROUP</a>
+      <p class="note">Registration ke baad WhatsApp par student ko welcome message taiyar milega. Message bhejne ke liye Send dabayein. Group join karne ke liye upar button par click karein.</p>
     </form>
 
     <a class="back" href="./">← Back to Samatwam</a>
@@ -231,7 +250,8 @@
           return;
         }
 
-        status.textContent = "Registration saved successfully! Opening WhatsApp…";
+        status.textContent = "Registration saved successfully! You can now join our WhatsApp Group below.";
+        document.getElementById("groupJoin").style.display = "block";
         const message = [
           "🙏 नमस्ते " + (document.getElementById("postName").value.trim()) + " जी!",
           "",
