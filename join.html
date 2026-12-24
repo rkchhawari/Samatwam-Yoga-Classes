@@ -205,7 +205,7 @@
       <button class="submit" type="submit">Register Now</button>
       <p class="status" id="formStatus" role="status" aria-live="polite"></p>
       <a class="group-join" id="groupJoin" href="https://chat.whatsapp.com/Kg6evwrI4QD3dhzq9BwJDT?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">JOIN OUR WHATSAPP GROUP</a>
-      <p class="note">Registration ke baad WhatsApp par student ko welcome message taiyar milega. Message bhejne ke liye Send dabayein. Group join karne ke liye upar button par click karein.</p>
+      <p class="note">Registration successful hone ke baad WhatsApp Group join karne ka button yahin dikhai dega. Group se judne ke liye button par click karke Join karein.</p>
     </form>
 
     <a class="back" href="./">← Back to Samatwam</a>
@@ -226,9 +226,7 @@
       const status = document.getElementById("formStatus");
       const submitButton = form.querySelector('button[type="submit"]');
       const postForm = document.getElementById("registrationPost");
-      let studentWhatsApp = "";
       let pendingRequestId = null;
-      let whatsappWindow = null;
 
       phoneInput.addEventListener("input", function () {
         this.value = this.value.replace(/\D/g, "").slice(0, 10);
@@ -244,42 +242,12 @@
         submitButton.textContent = "Register Now";
 
         if (!result.success) {
-          if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
-          whatsappWindow = null;
           status.textContent = result.message || "Registration could not be saved. Please try again.";
           return;
         }
 
         status.textContent = "Registration saved successfully! You can now join our WhatsApp Group below.";
         document.getElementById("groupJoin").style.display = "block";
-        const message = [
-          "🙏 नमस्ते " + (document.getElementById("postName").value.trim()) + " जी!",
-          "",
-          "Samatwam Yoga Classes में आपका हार्दिक स्वागत है। 🌿",
-          "",
-          "हमें खुशी है कि आपने Free Online Yoga Classes के लिए Registration किया है।",
-          "",
-          "🧘 योगासन, प्राणायाम और ध्यान के माध्यम से आइए स्वस्थ एवं सकारात्मक जीवन की शुरुआत करें।",
-          "",
-          "आपकी Free Yoga Class की जानकारी और जुड़ने का लिंक जल्द ही साझा किया जाएगा।",
-          "",
-          "सादर,",
-          "Samatwam Yoga Classes 🙏"
-        ].join("\n");
-        const whatsappUrl = "https://wa.me/91" + studentWhatsApp + "?text=" + encodeURIComponent(message);
-
-        if (whatsappWindow && !whatsappWindow.closed) {
-          whatsappWindow.location.href = whatsappUrl;
-        } else {
-          status.textContent = "Registration saved! Please open WhatsApp using this link:";
-          const link = document.createElement("a");
-          link.href = whatsappUrl;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = " Open WhatsApp";
-          status.appendChild(link);
-        }
-        whatsappWindow = null;
         form.reset();
       });
 
@@ -305,10 +273,6 @@
         document.getElementById("postName").value = name;
         document.getElementById("postWhatsapp").value = phone;
         document.getElementById("postRequestId").value = pendingRequestId;
-        studentWhatsApp = phone;
-
-        // Open synchronously from the user's click so the browser permits WhatsApp later.
-        whatsappWindow = window.open("about:blank", "_blank");
         submitButton.disabled = true;
         submitButton.textContent = "Saving…";
         status.textContent = "Saving your registration… Please wait.";
