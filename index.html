@@ -59,11 +59,12 @@ header .btn{padding:.5rem 1.1rem;font-size:.95rem}
 .menu-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .menu-toggle .x,.menu-toggle[aria-expanded="true"] .bars{display:none}
 .menu-toggle[aria-expanded="true"] .x{display:inline}
-.nav-talk{display:none}
+.nav-talk,.nav-pay{display:none}
 @media(max-width:860px){
   .menu-toggle{display:inline-flex}
   nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:.4rem 1.25rem 1rem;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(20,48,74,.12);max-height:calc(100vh - 68px);overflow:auto}
   nav.is-open{display:flex}
+  .nav-pay{display:block}
   nav a,.nav-talk{padding:.75rem 0;border-bottom:1px solid var(--line);color:var(--ink)}
 }
 
@@ -186,7 +187,7 @@ body.enquiry-lock{overflow:hidden}
   <div class="wrap">
     <a class="brand" href="#top"><img src="./images/site/logo.webp" alt="" width="120" height="120">Samatwam</a>
     <nav id="mainNav" aria-label="Main">
-      <a href="#about">About</a><a href="#classes">Classes</a><a href="#schedule">Schedule</a><a href="#plans">Plans</a><a href="#instructor">Instructor</a><a href="./contact.html">Contact Us</a><button class="nav-talk" type="button" data-open-enquiry>Talk to Us Now</button>
+      <a href="#about">About</a><a href="#classes">Classes</a><a href="#schedule">Schedule</a><a href="#plans">Plans</a><a href="#instructor">Instructor</a><a href="./contact.html">Contact Us</a><a class="nav-pay" href="./pay.html">Pay &amp; Join</a><button class="nav-talk" type="button" data-open-enquiry>Talk to Us Now</button>
     </nav>
     <div class="header-ctas"><button class="btn btn-talk" type="button" data-open-enquiry>Talk to Us Now</button><a class="btn" href="./join.html">Join Our Free Class</a><button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   </div>
@@ -265,6 +266,7 @@ body.enquiry-lock{overflow:hidden}
   <div class="wrap">
     <h2>Simple ways to begin.</h2>
     <ul class="plans"><li><div><b>Regular Yoga Classes</b><span>6 Days a Week, 45 Minutes Per Session</span></div><a href="https://wa.me/918398083110?text=Namaste%21%20I%20would%20like%20to%20know%20the%20fees%20for%3A%20Regular%20Yoga%20Classes">Ask for fees</a></li><li><div><b>Monthly Yoga Plan</b><span>Morning &amp; Evening Batches Available</span></div><a href="https://wa.me/918398083110?text=Namaste%21%20I%20would%20like%20to%20know%20the%20fees%20for%3A%20Monthly%20Yoga%20Plan">Ask for fees</a></li><li><div><b>Online Yoga Classes</b><span>Live Yoga Sessions from Home</span></div><a href="https://wa.me/918398083110?text=Namaste%21%20I%20would%20like%20to%20know%20the%20fees%20for%3A%20Online%20Yoga%20Classes">Ask for fees</a></li><li><div><b>Personal Yoga Training</b><span>One-to-One Individual Guidance</span></div><a href="https://wa.me/918398083110?text=Namaste%21%20I%20would%20like%20to%20know%20the%20fees%20for%3A%20Personal%20Yoga%20Training">Ask for fees</a></li><li><div><b>Flexibility &amp; Mobility Plan</b><span>Specialised Body Flexibility and Mobility Sessions</span></div><a href="https://wa.me/918398083110?text=Namaste%21%20I%20would%20like%20to%20know%20the%20fees%20for%3A%20Flexibility%20%26%20Mobility%20Plan">Ask for fees</a></li><li><div><b>Pranayama &amp; Meditation Plan</b><span>Breathing Practices, Meditation and Relaxation</span></div><a href="https://wa.me/918398083110?text=Namaste%21%20I%20would%20like%20to%20know%20the%20fees%20for%3A%20Pranayama%20%26%20Meditation%20Plan">Ask for fees</a></li><li><div><b>Senior Citizens Yoga Plan</b><span>Gentle and Modified Yoga Practices</span></div><a href="https://wa.me/918398083110?text=Namaste%21%20I%20would%20like%20to%20know%20the%20fees%20for%3A%20Senior%20Citizens%20Yoga%20Plan">Ask for fees</a></li><li><div><b>Kids Yoga Plan</b><span>Age-Appropriate Yoga, Flexibility and Concentration</span></div><a href="https://wa.me/918398083110?text=Namaste%21%20I%20would%20like%20to%20know%20the%20fees%20for%3A%20Kids%20Yoga%20Plan">Ask for fees</a></li><li><div><b>Yoga Therapy Sessions</b><span>Individualised Yoga-Based Wellness Guidance</span></div><a href="https://wa.me/918398083110?text=Namaste%21%20I%20would%20like%20to%20know%20the%20fees%20for%3A%20Yoga%20Therapy%20Sessions">Ask for fees</a></li></ul>
+    <div class="cta" style="margin-top:2rem"><a class="btn" href="./pay.html">Pay &amp; Join Our Batch</a></div>
   </div>
 </section>
 
