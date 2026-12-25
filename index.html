@@ -28,7 +28,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1D2A;--bg2:#142536;--ink:#E9F0EA;--muted:#A9BAC4;--leaf:#8DBB78;--gold:#E0B650;--line:#27394A;--sun:#4A4220;--on-leaf:#0F1D2A;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0F1D2A;--bg2:#142536;--ink:#E9F0EA;--muted:#A9BAC4;--leaf:#8DBB78;--gold:#E0B650;--line:#27394A;--sun:#4A4220;--on-leaf:#0F1D2A;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+html{scroll-behavior:smooth;scroll-padding-top:calc(124px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--sans)}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
@@ -60,9 +60,12 @@ header .btn{padding:.5rem 1.1rem;font-size:.95rem}
 .menu-toggle .x,.menu-toggle[aria-expanded="true"] .bars{display:none}
 .menu-toggle[aria-expanded="true"] .x{display:inline}
 .nav-talk,.nav-pay{display:none}
+.pay-bar{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.5rem 1rem;background:#C79A2E;color:#14304A;font-weight:600;font-size:1.1rem;text-align:center;text-decoration:none}
+.pay-bar:hover{background:#D9AE45}
+.pay-bar:focus-visible{outline-offset:-5px;outline-color:#14304A}
 @media(max-width:860px){
   .menu-toggle{display:inline-flex}
-  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:.4rem 1.25rem 1rem;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(20,48,74,.12);max-height:calc(100vh - 68px);overflow:auto}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:.4rem 1.25rem 1rem;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(20,48,74,.12);max-height:calc(100vh - 116px);overflow:auto}
   nav.is-open{display:flex}
   .nav-pay{display:block}
   nav a,.nav-talk{padding:.75rem 0;border-bottom:1px solid var(--line);color:var(--ink)}
@@ -191,6 +194,7 @@ body.enquiry-lock{overflow:hidden}
     </nav>
     <div class="header-ctas"><button class="btn btn-talk" type="button" data-open-enquiry>Talk to Us Now</button><a class="btn" href="./join.html">Join Our Free Class</a><button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   </div>
+  <a class="pay-bar" href="./pay.html">Pay &amp; Join Our Batch <span aria-hidden="true">→</span></a>
 </header>
 <script>
 (function(){
