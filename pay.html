@@ -32,7 +32,8 @@
     input[type=text]{width:100%;min-height:50px;padding:.6rem .9rem;border:1px solid #9FB0A5;border-radius:12px;font:inherit;color:inherit;background:#fff}
     .opt{display:flex;align-items:center;gap:.7rem;min-height:48px;padding:.5rem .9rem;border:1px solid var(--line);border-radius:12px;margin-top:.5rem;cursor:pointer}
     .opt:has(input:checked){border-color:var(--leaf);background:#EEF4EA}
-    .opt strong{margin-left:auto}
+    .opt strong{margin-left:auto;text-align:right;white-space:nowrap}
+    .opt small{display:block;color:var(--muted);font-size:.9rem;font-weight:400;line-height:1.4}
     .opt input{width:20px;height:20px;accent-color:var(--leaf);flex:none;margin:0}
     .btn{display:flex;gap:.35rem;align-items:center;justify-content:center;width:100%;min-height:52px;padding:.7rem 1.2rem;border-radius:999px;border:2px solid var(--leaf);background:var(--leaf);color:#fff;font:600 1.05rem var(--sans);text-align:center;text-decoration:none;cursor:pointer}
     .btn.ghost{background:transparent;color:var(--leaf)}
@@ -55,7 +56,7 @@
 </header>
 <main>
   <h1>Pay &amp; Join</h1>
-  <p class="lead">UPI से फीस भेजें और WhatsApp पर बताकर हमारे Batch से जुड़ें। फीस की अवधि या Special Class के बारे में सवाल है? <a href="https://wa.me/918398083110?text=Namaste!%20Mujhe%20Samatwam%20Yoga%20Classes%20ki%20fees%20ki%20avadhi%20aur%20Special%20Class%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener">पहले WhatsApp पर पूछें</a>।</p>
+  <p class="lead">UPI से फीस भेजें और WhatsApp पर बताकर हमारे Batch से जुड़ें। फीस मासिक है। कोई सवाल है? <a href="https://wa.me/918398083110?text=Namaste!%20Mujhe%20Samatwam%20Yoga%20Classes%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener">पहले WhatsApp पर पूछें</a>।</p>
 
   <section class="step">
     <h2>1. Class और Batch चुनें</h2>
@@ -63,8 +64,8 @@
     <input id="name" type="text" autocomplete="name" maxlength="80">
     <fieldset>
       <legend>Class</legend>
-      <label class="opt"><input type="radio" name="plan" value="Normal Class" data-amt="799" checked>Normal Class <strong>₹799</strong></label>
-      <label class="opt"><input type="radio" name="plan" value="Special Class" data-amt="1100">Special Class <strong>₹1,100</strong></label>
+      <label class="opt"><input type="radio" name="plan" value="Normal Class" data-amt="799" checked><span>Normal Class<small>Group के साथ नियमित योग अभ्यास</small></span><strong>₹799<small>प्रति माह</small></strong></label>
+      <label class="opt"><input type="radio" name="plan" value="Special Class" data-amt="1100"><span>Special Class<small>सीमित सदस्य, हर व्यक्ति पर ज्यादा ध्यान और आपकी जरूरत के अनुसार योग अभ्यास</small></span><strong>₹1,100<small>प्रति माह</small></strong></label>
     </fieldset>
     <fieldset>
       <legend>सुबह का Batch</legend>
@@ -116,7 +117,7 @@
     const name=$('name').value.trim().replace(/\s+/g,' '),batch=document.querySelector('input[name=batch]:checked');
     if(name.length<2){status.textContent='कृपया अपना नाम लिखें।';$('name').focus();return}
     if(!batch){status.textContent='कृपया Batch चुनें।';document.querySelector('input[name=batch]').focus();return}
-    const text=['Namaste! Maine Samatwam Yoga Classes ki fees UPI se bheji hai.','','Name: '+name,'Class: '+plan().value+' (Rs '+plan().dataset.amt+')','Batch: '+batch.value,'UPI ID: rajatchhawari@ybl','','Payment ka screenshot bhej raha/rahi hoon.'].join('\n');
+    const text=['Namaste! Maine Samatwam Yoga Classes ki fees UPI se bheji hai.','','Name: '+name,'Class: '+plan().value+' (Rs '+plan().dataset.amt+' per month)','Batch: '+batch.value,'UPI ID: rajatchhawari@ybl','','Payment ka screenshot bhej raha/rahi hoon.'].join('\n');
     status.textContent='';
     window.open('https://wa.me/918398083110?text='+encodeURIComponent(text),'_blank','noopener');
   });
