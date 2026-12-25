@@ -50,6 +50,7 @@
       "summary": "Simple, guided ways to practise attention and stillness.",
       "details": "Explore basic seated meditation, breath awareness, mantra meditation, mindfulness, concentration practices and guided relaxation. Suitable for anyone curious about meditation; posture and duration can be adapted. May support attention, self-awareness and a calmer response to everyday stress. Participants can change posture or pause at any time."
     },
+    {"name": "Stress Management: Yogic Counselling", "summary": "Special one-to-one yogic counselling to help you manage everyday stress.", "details": "A guided conversation about your routine and sources of everyday stress, followed by suitable yogic practices such as breathing, relaxation, meditation and simple lifestyle suggestions. Ask us on WhatsApp about timing and fees. Yogic counselling supports wellbeing and is not a substitute for medical or mental health care."},
     {
       "name": "Flexibility & Mobility",
       "summary": "Beginner-friendly movement for joints, spine, hips, shoulders and legs.",
@@ -67,20 +68,6 @@
     }
   ],
   "ages": [
-    {
-      "range": "Kids Yoga",
-      "age": "5–12 years",
-      "focus": "Playful movement, balance, simple breathing and short relaxation activities.",
-      "duration": "30–40 minutes",
-      "precautions": "Keep activities age-appropriate and supervised; adapt for attention, coordination and individual needs."
-    },
-    {
-      "range": "Teenagers Yoga",
-      "age": "13–17 years",
-      "focus": "Foundational asanas, mobility, breath awareness, posture and relaxation.",
-      "duration": "40–50 minutes",
-      "precautions": "Use non-competitive, age-appropriate guidance; discuss injuries or discomfort with the instructor."
-    },
     {
       "range": "Young Adults",
       "age": "18–30 years",
